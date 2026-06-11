@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Replay — Career Exploration Game</title>
+
+  <!-- Pixel Art Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/city.css">
+  <link rel="stylesheet" href="css/task.css">
+  <link rel="stylesheet" href="css/passport.css">
+  <link rel="stylesheet" href="css/world.css">
+</head>
+<body>
+
+<div id="app">
+
+  <!-- ── HUD (shown during gameplay) ──────────────────────────────────── -->
+  <div id="hud">
+    <span class="hud-brand">Replay</span>
+
+    <div class="hud-stat">
+      <span class="hud-label" style="color:var(--color-energy)">⚡</span>
+      <div class="hud-bar-wrap">
+        <div class="hud-bar-fill energy" id="hud-energy-bar" style="width:100%"></div>
+      </div>
+      <span class="hud-label" id="hud-energy-val">100</span>
+    </div>
+
+    <span class="hud-level" id="hud-level">Level 1</span>
+  </div>
+
+  <!-- ── Screens ───────────────────────────────────────────────────────── -->
+  <div id="screens">
+
+    <!-- Boot / Title Screen -->
+    <section class="screen" id="screen-boot">
+      <div class="screen-center">
+        <div style="text-align:center;max-width:520px">
+          <!-- Pixel logo mark -->
+          <div style="font-size:4rem;margin-bottom:var(--sp-6);filter:drop-shadow(0 0 20px rgba(0,170,255,0.6))">🎮</div>
+          <!-- Pixel title -->
+          <h1 style="font-family:'Press Start 2P',monospace;font-size:clamp(1.4rem,5vw,2.6rem);
+                     margin-bottom:var(--sp-4);letter-spacing:0.08em;
+                     color:#0af;
+                     text-shadow:0 0 20px rgba(0,170,255,0.8),0 0 40px rgba(0,170,255,0.3),4px 4px 0 #000;">
+            Replay
+          </h1>
+          <!-- Pixel subtitle -->
+          <p style="font-family:'Press Start 2P',monospace;font-size:0.48rem;
+                    color:var(--color-text-muted);letter-spacing:0.06em;
+                    margin-bottom:var(--sp-10);line-height:2;text-transform:uppercase;">
+            Experience multiple<br>futures before choosing one.
+          </p>
+          <!-- Pixel scanline divider -->
+          <div style="border-top:2px solid var(--color-primary);margin:0 auto var(--sp-8);width:120px;
+                      box-shadow:0 0 12px rgba(0,170,255,0.5);"></div>
+          <div class="flex-col gap-3" style="align-items:center">
+            <button class="btn btn-primary btn-lg" style="width:260px;letter-spacing:0.06em;" id="btn-new-game">
+              ▶ NEW GAME
+            </button>
+            <button class="btn btn-secondary btn-lg" style="width:260px;letter-spacing:0.06em;display:none" id="boot-continue">
+              ◀ CONTINUE
+            </button>
+          </div>
+          <p style="font-family:'Press Start 2P',monospace;color:var(--color-text-dim);font-size:0.4rem;
+                    margin-top:var(--sp-10);letter-spacing:0.06em;text-transform:uppercase;line-height:2;">
+            A career exploration game<br>for students &amp; young adults
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Onboarding Screen -->
+    <section class="screen" id="screen-onboarding"></section>
+
+    <!-- Assessment Screen -->
+    <section class="screen" id="screen-assessment"></section>
+
+    <!-- DNA Profile Screen -->
+    <section class="screen" id="screen-dna-profile"></section>
+
+    <!-- Career City Screen -->
+    <section class="screen" id="screen-city"></section>
+
+    <!-- Company Interior Screen -->
+    <section class="screen" id="screen-company-interior"></section>
+
+    <!-- Task Screen -->
+    <section class="screen" id="screen-task"></section>
+
+    <!-- Scoring Screen -->
+    <section class="screen" id="screen-scoring"></section>
+
+    <!-- Career Passport Screen -->
+    <section class="screen" id="screen-passport"></section>
+
+    <!-- Future Vision Report Screen -->
+    <section class="screen" id="screen-future-vision"></section>
+
+    <!-- Character Customization Screen -->
+    <section class="screen" id="screen-customise"></section>
+
+  </div><!-- /screens -->
+
+  <!-- ── Toast container ───────────────────────────────────────────────── -->
+  <div id="toast-container"></div>
+
+  <!-- ── Random Event Modal ────────────────────────────────────────────── -->
+  <div class="modal-backdrop hidden" id="event-modal-backdrop">
+    <div class="modal" id="event-modal"></div>
+  </div>
+
+</div><!-- /app -->
+
+<script type="module" src="js/main.js"></script>
+
+
+</body>
+</html>

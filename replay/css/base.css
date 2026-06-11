@@ -1,0 +1,143 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  /* ── Neo Pixel Art Palette ── */
+  --color-bg:          #06080f;
+  --color-bg-surface:  #0b1020;
+  --color-bg-card:     #101828;
+  --color-bg-overlay:  rgba(4, 6, 14, 0.94);
+  --color-border:      #1a2840;
+
+  /* Neon accents */
+  --color-energy:      #ffaa00;
+  --color-energy-low:  #ff2244;
+  --color-reputation:  #00ffcc;
+  --color-xp:          #ffee00;
+  --color-primary:     #0af;        /* electric cyan-blue */
+  --color-primary-dim: #003355;
+  --color-success:     #00ee66;
+  --color-danger:      #ff2244;
+  --color-warning:     #ffaa00;
+
+  /* Grade colors */
+  --color-outstanding: #cc44ff;
+  --color-gold:        #ffee00;
+  --color-silver:      #99bbcc;
+  --color-bronze:      #ff8833;
+
+  /* Industry colors */
+  --color-tech:        #0af;
+  --color-finance:     #00ee66;
+  --color-marketing:   #ff44aa;
+  --color-consulting:  #ff8822;
+  --color-healthcare:  #00ddff;
+  --color-creative:    #cc44ff;
+
+  /* Tier colors */
+  --color-easy:        #00ee66;
+  --color-medium:      #ffaa00;
+  --color-hard:        #ff2244;
+
+  /* Text */
+  --color-text:        #ddeeff;
+  --color-text-muted:  #5577aa;
+  --color-text-dim:    #223355;
+
+  /* ── Pixel Art Typography ── */
+  --font-heading: 'Press Start 2P', monospace;
+  --font-body:    'VT323', monospace;
+  --font-mono:    'Press Start 2P', monospace;
+
+  /* Scale — tuned for pixel fonts */
+  --text-xs:   0.55rem;   /* 8-9px — tiny pixel label */
+  --text-sm:   0.7rem;    /* 11px */
+  --text-base: 0.85rem;   /* 14px */
+  --text-lg:   1rem;      /* 16px */
+  --text-xl:   1.2rem;
+  --text-2xl:  1.5rem;
+  --text-3xl:  1.875rem;
+  --text-4xl:  2.25rem;
+
+  /* Spacing */
+  --sp-1: 0.25rem;
+  --sp-2: 0.5rem;
+  --sp-3: 0.75rem;
+  --sp-4: 1rem;
+  --sp-5: 1.25rem;
+  --sp-6: 1.5rem;
+  --sp-8: 2rem;
+  --sp-10: 2.5rem;
+  --sp-12: 3rem;
+  --sp-16: 4rem;
+
+  /* ── Pixel Art: zero radius everywhere ── */
+  --radius-sm:   0px;
+  --radius:      0px;
+  --radius-lg:   0px;
+  --radius-xl:   0px;
+  --radius-full: 0px;
+
+  /* ── Hard pixel shadows (no blur) ── */
+  --shadow-sm: 2px 2px 0 #000;
+  --shadow:    4px 4px 0 #000;
+  --shadow-lg: 6px 6px 0 #000;
+
+  /* ── Pixel transitions ── */
+  --transition:      120ms steps(3, end);
+  --transition-slow: 240ms steps(4, end);
+}
+
+html, body {
+  height: 100%;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 18px;    /* VT323 needs larger base for readability */
+  line-height: 1.5;
+  -webkit-font-smoothing: none;   /* keep pixel-sharp rendering */
+  image-rendering: pixelated;
+}
+
+/* ── Scanlines overlay — subtle CRT feel ── */
+#app::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent 0px,
+    transparent 3px,
+    rgba(0, 0, 0, 0.06) 3px,
+    rgba(0, 0, 0, 0.06) 4px
+  );
+  pointer-events: none;
+  z-index: 9999;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 400;   /* Press Start 2P has no real bold weight */
+  line-height: 1.6;
+  color: var(--color-text);
+}
+
+/* Pixel glow on primary-colored headings */
+h1 { text-shadow: 0 0 16px rgba(0, 170, 255, 0.5); }
+
+a { color: var(--color-primary); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+button { cursor: pointer; font-family: inherit; }
+
+img, svg { display: block; max-width: 100%; }
+
+/* ── Pixel scrollbar ── */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--color-bg); border-left: 2px solid var(--color-border); }
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border: 2px solid var(--color-bg);
+}
+::-webkit-scrollbar-thumb:hover { background: var(--color-primary); }
+
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Space+Grotesk:wght@400;500;600;700&display=swap');

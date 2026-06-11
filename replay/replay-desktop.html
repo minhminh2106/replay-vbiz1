@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Replay — Directory Panel</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/desktop.css">
+</head>
+<body>
+
+<div id="toast-container"></div>
+<button class="mobile-toggle" onclick="toggleSidebar()" aria-label="Toggle menu">☰</button>
+<div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+
+<aside id="sidebar">
+  <div class="sidebar-logo">
+    <a href="#">Re<span>play</span></a>
+    <p>Student Career Platform</p>
+  </div>
+  <div class="sidebar-section-label">Main Menu</div>
+  <nav class="sidebar-nav">
+    <button class="nav-item active" onclick="switchSection('home',this)">
+      <div class="nav-icon">🏠</div>Home
+    </button>
+    <button class="nav-item" onclick="switchSection('mentor',this)">
+      <div class="nav-icon">🤝</div>Mentor<span class="nav-badge new">3 New</span>
+    </button>
+    <button class="nav-item" onclick="switchSection('career',this)">
+      <div class="nav-icon">🌍</div>Career World
+    </button>
+    <button class="nav-item" onclick="switchSection('internship',this)">
+      <div class="nav-icon">💼</div>Internship<span class="nav-badge">5</span>
+    </button>
+    <hr class="sidebar-divider">
+    <button class="nav-item" onclick="switchSection('dashboard',this)">
+      <div class="nav-icon">📊</div>Dashboard
+    </button>
+    <button class="nav-item" onclick="switchSection('achievement',this)">
+      <div class="nav-icon">🏆</div>Achievement
+    </button>
+    <hr class="sidebar-divider">
+    <div class="sidebar-section-label" style="padding-top:8px;">Account</div>
+    <button class="nav-item"><div class="nav-icon">⚙️</div>Settings</button>
+    <button class="nav-item"><div class="nav-icon">❓</div>Help & Support</button>
+  </nav>
+  <div class="sidebar-user">
+    <div class="avatar">YN</div>
+    <div><div class="user-name">Your Name</div><div class="user-role">Year 2 · Business</div></div>
+    <button class="user-menu-btn">⋯</button>
+  </div>
+</aside>
+
+<div class="main-wrap">
+  <div class="topbar">
+    <div>
+      <div class="topbar-title" id="topbar-title">Home</div>
+      <div class="topbar-breadcrumb">Pathwise / <span id="topbar-bc">Overview</span></div>
+    </div>
+    <div class="topbar-right">
+      <input class="topbar-search" type="text" placeholder="🔍  Search anything…">
+      <div class="notif-wrap">
+        <div class="topbar-btn notif-dot" onclick="toggleNotifications()" style="cursor:pointer;" title="Notifications">🔔</div>
+        <div class="notif-panel" id="notif-panel">
+          <div class="notif-panel-header">
+            Notifications <span class="notif-new-count">3 new</span>
+          </div>
+          <div class="notif-item unread">
+            <div class="notif-item-icon">🔥</div>
+            <div class="notif-item-text">
+              <div class="notif-item-title">Deadline Alert</div>
+              <div class="notif-item-sub">Product Design Intern at Shopee closes in 2 days — don't miss it.</div>
+            </div>
+            <div class="notif-item-dot"></div>
+          </div>
+          <div class="notif-item unread">
+            <div class="notif-item-icon">📅</div>
+            <div class="notif-item-text">
+              <div class="notif-item-title">Interview Tomorrow</div>
+              <div class="notif-item-sub">Grab Marketing Intern interview at 3pm via Google Meet.</div>
+            </div>
+            <div class="notif-item-dot"></div>
+          </div>
+          <div class="notif-item unread">
+            <div class="notif-item-icon">🤝</div>
+            <div class="notif-item-text">
+              <div class="notif-item-title">New Mentor Joined</div>
+              <div class="notif-item-sub">James Wu (Y-Combinator) just joined — book an intro session.</div>
+            </div>
+            <div class="notif-item-dot"></div>
+          </div>
+          <div class="notif-item">
+            <div class="notif-item-icon">🏆</div>
+            <div class="notif-item-text">
+              <div class="notif-item-title">Badge Earned</div>
+              <div class="notif-item-sub">You earned "Resume Ready" — +100 XP added to your profile.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="topbar-btn">✉️</div>
+    </div>
+  </div>
+  <div class="tab-row" id="tab-row"></div>
+
+  <div class="content">
+
+    <!-- ═══════════ HOME ═══════════ -->
+    <div class="tab-panel active" id="sec-home">
+
+      <!-- Overview -->
+      <div class="sub-panel active" id="home-0">
+        <div class="home-welcome">
+          <div class="welcome-text" style="z-index:1;">
+            <h2>Welcome back, Alex 👋</h2>
+            <p>You're 72% career-ready. Keep exploring paths and connecting with mentors to reach Expert level.</p>
+          </div>
+          <div class="welcome-actions">
+            <button class="btn-light solid" onclick="switchSection('career',document.querySelectorAll('.nav-item')[2])">Explore Careers</button>
+            <button class="btn-light" onclick="switchSection('mentor',document.querySelectorAll('.nav-item')[1])">Find a Mentor</button>
+          </div>
+        </div>
+        <div class="quick-stats">
+          <div class="stat-card"><div class="stat-label">Readiness Score</div><div class="stat-value">72%</div><div class="stat-hint"><span class="stat-dot" style="background:var(--sky)"></span>8 steps to Expert</div></div>
+          <div class="stat-card"><div class="stat-label">Mentor Sessions</div><div class="stat-value">5</div><div class="stat-hint"><span class="stat-dot" style="background:var(--mist)"></span>This semester</div></div>
+          <div class="stat-card"><div class="stat-label">Applications</div><div class="stat-value">3</div><div class="stat-hint"><span class="stat-dot" style="background:var(--rose)"></span>1 interview pending</div></div>
+          <div class="stat-card"><div class="stat-label">Learning Hours</div><div class="stat-value">34h</div><div class="stat-hint"><span class="stat-dot" style="background:var(--blush-gray)"></span>+6h this week</div></div>
+        </div>
+        <div class="two-col">
+          <div class="section-box">
+            <div class="section-box-title">Recent Activity <a class="see-all" href="#">See all →</a></div>
+            <div class="activity-row"><div class="activity-dot" style="background:var(--sky)"></div><div class="activity-text">Completed <strong>UX Design</strong> simulation</div><div class="activity-time">2h ago</div></div>
+            <div class="activity-row"><div class="activity-dot" style="background:var(--rose)"></div><div class="activity-text">Applied to <strong>Shopee Design Intern</strong></div><div class="activity-time">Yesterday</div></div>
+            <div class="activity-row"><div class="activity-dot" style="background:var(--mist)"></div><div class="activity-text">Session booked with <strong>Sara Lim</strong></div><div class="activity-time">2 days ago</div></div>
+            <div class="activity-row"><div class="activity-dot" style="background:var(--blush-gray)"></div><div class="activity-text">Earned <strong>Resume Ready</strong> badge</div><div class="activity-time">3 days ago</div></div>
+          </div>
+          <div class="section-box">
+            <div class="section-box-title">Upcoming Events <a class="see-all" href="#">View calendar →</a></div>
+            <div class="activity-row"><div class="activity-dot" style="background:var(--rose)"></div><div class="activity-text"><strong>Mentor Session</strong> with Alex Nguyen</div><div class="activity-time">Tomorrow 10am</div></div>
+            <div class="activity-row"><div class="activity-dot" style="background:var(--sky)"></div><div class="activity-text"><strong>Webinar:</strong> Breaking into FinTech</div><div class="activity-time">Thu 2pm</div></div>
+            <div class="activity-row"><div class="activity-dot" style="background:var(--mist)"></div><div class="activity-text"><strong>Interview</strong> – Grab Marketing Intern</div><div class="activity-time">Fri 3pm</div></div>
+            <div class="activity-row"><div class="activity-dot" style="background:var(--blush-gray)"></div><div class="activity-text"><strong>Resume Workshop</strong> on campus</div><div class="activity-time">Sat 11am</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Announcements -->
+      <div class="sub-panel" id="home-1">
+        <div class="panel-header"><div><div class="panel-title">Announcements</div><div class="panel-sub">Platform news, career events, and important updates.</div></div></div>
+        <div class="announce-card"><div class="announce-dot" style="background:var(--rose)"></div><div style="flex:1"><div class="announce-title">🎉 New Career Simulation: Investment Banking</div><div class="announce-body">Experience a day in the life of an investment banker with our brand-new immersive simulation. Tackle real deal scenarios, financial modelling, and client presentations.</div><div class="announce-meta"><span class="announce-tag" style="background:rgba(196,151,153,0.2);color:#8a4f52;">New Feature</span>Posted May 28, 2025</div></div></div>
+        <div class="announce-card"><div class="announce-dot" style="background:var(--sky)"></div><div style="flex:1"><div class="announce-title">📅 Replay Career Fair — June 15, 2025</div><div class="announce-body">Meet 40+ companies hiring interns and graduates at our virtual career fair. Register by June 10 to secure your slot. All students are eligible to participate.</div><div class="announce-meta"><span class="announce-tag" style="background:rgba(165,216,255,0.3);color:#1a5a7a;">Event</span>Posted May 25, 2025</div></div></div>
+        <div class="announce-card"><div class="announce-dot" style="background:var(--mist)"></div><div style="flex:1"><div class="announce-title">🤝 10 New Mentors Joined This Month</div><div class="announce-body">We've welcomed professionals from Google, McKinsey, Vingroup, and more. Book a free intro session while slots are available — new mentors fill up fast.</div><div class="announce-meta"><span class="announce-tag" style="background:rgba(175,208,214,0.3);color:#2e5459;">Mentors</span>Posted May 20, 2025</div></div></div>
+        <div class="announce-card"><div class="announce-dot" style="background:var(--blush-gray)"></div><div style="flex:1"><div class="announce-title">📝 Resume Review Week — May 26–31</div><div class="announce-body">Submit your resume for a free review by our partner mentors. Feedback will be returned within 48 hours. Upload yours under Dashboard → Reports.</div><div class="announce-meta"><span class="announce-tag" style="background:rgba(191,182,187,0.3);color:#4a4449;">Promotion</span>Posted May 18, 2025</div></div></div>
+      </div>
+
+      <!-- Calendar -->
+      <div class="sub-panel" id="home-2">
+        <div class="panel-header"><div><div class="panel-title">My Calendar</div><div class="panel-sub">Upcoming sessions, deadlines, and events.</div></div><button class="btn-sm" onclick="showToast('Add Event — coming soon!','info')">+ Add Event</button></div>
+        <div class="section-box" style="margin-bottom:20px;">
+          <div class="section-box-title">Loading…</div>
+          <div class="cal-grid"></div>
+        </div>
+        <div class="section-box">
+          <div class="section-box-title">Upcoming Events</div>
+          <div class="cal-events-list">
+            <div class="cal-event-row"><div class="cal-event-time">Today 3pm</div><div><div class="cal-event-title">Mentor Session — Alex Nguyen</div><div class="cal-event-sub">Product Management · 45 min</div></div><span class="cal-event-badge">Confirmed</span></div>
+            <div class="cal-event-row"><div class="cal-event-time">+2 days 2pm</div><div><div class="cal-event-title">FinTech Career Webinar</div><div class="cal-event-sub">Online · Open to all students</div></div><span class="cal-event-badge">Registered</span></div>
+            <div class="cal-event-row"><div class="cal-event-time">+3 days 3pm</div><div><div class="cal-event-title">Interview — Grab Marketing Intern</div><div class="cal-event-sub">Google Meet · 30 min</div></div><span class="cal-event-badge" style="background:rgba(196,151,153,0.2);color:#8a4f52;">Prep needed</span></div>
+            <div class="cal-event-row"><div class="cal-event-time">+5 days 11am</div><div><div class="cal-event-title">Resume Workshop</div><div class="cal-event-sub">Campus Hall B · 2 hours</div></div><span class="cal-event-badge">Saved</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════ MENTOR ═══════════ -->
+    <div class="tab-panel" id="sec-mentor">
+
+      <!-- All Mentors -->
+      <div class="sub-panel active" id="mentor-0">
+        <div class="panel-header"><div><div class="panel-title">Find a Mentor</div><div class="panel-sub">Connect with professionals who guide your career journey.</div></div><button class="btn-sm" onclick="showToast('Mentor request sent!','success')">Request a Mentor</button></div>
+        <div class="filter-row">
+          <div class="filter-chip on" data-filter="all" onclick="toggleChip(this)">All</div>
+          <div class="filter-chip" data-filter="tech" onclick="toggleChip(this)">Technology</div>
+          <div class="filter-chip" data-filter="design" onclick="toggleChip(this)">Design</div>
+          <div class="filter-chip" data-filter="finance" onclick="toggleChip(this)">Finance</div>
+          <div class="filter-chip" data-filter="marketing" onclick="toggleChip(this)">Marketing</div>
+          <div class="filter-chip" data-filter="free" onclick="toggleChip(this)">Free Sessions</div>
+        </div>
+        <div class="cards-grid">
+          <div class="mentor-card" data-tags="product,tech">
+            <div class="mentor-photo-area" style="background:#d6ecf5;"><div class="icon">👤</div><span>Replace with photo</span></div>
+            <div class="mentor-body"><div class="mentor-name-text">Alex Nguyen</div><div class="mentor-role-text">Product Manager · Google</div><p class="mentor-bio-text">Helping students break into tech product roles with hands-on mock interviews and roadmap reviews.</p><div class="card-tags"><span class="pill">Product</span><span class="pill mist">Tech</span><span class="pill rose">Free Session</span></div></div>
+            <div class="mentor-footer"><div class="mentor-avail">Next: <strong>Tomorrow</strong></div><button class="book-btn" onclick="handleBook(this,'Alex Nguyen')">Book →</button></div>
+          </div>
+          <div class="mentor-card" data-tags="ux,design">
+            <div class="mentor-photo-area" style="background:#e8d8db;"><div class="icon">👤</div><span>Replace with photo</span></div>
+            <div class="mentor-body"><div class="mentor-name-text">Sara Lim</div><div class="mentor-role-text">UX Lead · Figma</div><p class="mentor-bio-text">Portfolio critique, design thinking workshops, and career path discussions for aspiring designers.</p><div class="card-tags"><span class="pill">UX/UI</span><span class="pill mist">Design</span></div></div>
+            <div class="mentor-footer"><div class="mentor-avail">Next: <strong>Thu 2pm</strong></div><button class="book-btn" onclick="handleBook(this,'Sara Lim')">Book →</button></div>
+          </div>
+          <div class="mentor-card" data-tags="finance">
+            <div class="mentor-photo-area" style="background:#d4e8d8;"><div class="icon">👤</div><span>Replace with photo</span></div>
+            <div class="mentor-body"><div class="mentor-name-text">David Park</div><div class="mentor-role-text">Finance Director · Lazada</div><p class="mentor-bio-text">Guiding students through finance and FinTech career paths in Southeast Asia.</p><div class="card-tags"><span class="pill">Finance</span><span class="pill rose">Popular</span></div></div>
+            <div class="mentor-footer"><div class="mentor-avail">Next: <strong>Fri 4pm</strong></div><button class="book-btn" onclick="handleBook(this,'David Park')">Book →</button></div>
+          </div>
+          <div class="mentor-card" data-tags="marketing,free">
+            <div class="mentor-photo-area" style="background:#e0daea;"><div class="icon">👤</div><span>Replace with photo</span></div>
+            <div class="mentor-body"><div class="mentor-name-text">Linh Tran</div><div class="mentor-role-text">Marketing Manager · Unilever</div><p class="mentor-bio-text">Brand strategy, digital marketing, and career advice for aspiring marketers in FMCG and tech.</p><div class="card-tags"><span class="pill">Marketing</span><span class="pill rose">Free Session</span></div></div>
+            <div class="mentor-footer"><div class="mentor-avail">Next: <strong>Mon 10am</strong></div><button class="book-btn" onclick="handleBook(this,'Linh Tran')">Book →</button></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- My Sessions -->
+      <div class="sub-panel" id="mentor-1">
+        <div class="panel-header"><div><div class="panel-title">My Sessions</div><div class="panel-sub">Your upcoming and past mentor meetings.</div></div><button class="btn-sm" onclick="switchSubTab('mentor',0)">Book New Session</button></div>
+        <div style="margin-bottom:20px;">
+          <div class="section-box-title" style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--text-mid);margin-bottom:12px;">Upcoming</div>
+          <div class="session-row"><div class="sess-avatar" style="background:var(--rose);">AN</div><div><div class="sess-name">Alex Nguyen</div><div class="sess-detail">Product Management · Today 3:00 PM · Google Meet</div></div><span class="sess-status upcoming">Upcoming</span></div>
+          <div class="session-row"><div class="sess-avatar" style="background:var(--mist);color:var(--charcoal);">SL</div><div><div class="sess-name">Sara Lim</div><div class="sess-detail">UX Portfolio Review · +1 day 2:00 PM · Zoom</div></div><span class="sess-status upcoming">Upcoming</span></div>
+        </div>
+        <div>
+          <div class="section-box-title" style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--text-mid);margin-bottom:12px;">Past Sessions</div>
+          <div class="session-row"><div class="sess-avatar" style="background:var(--sky);color:var(--charcoal);">DP</div><div><div class="sess-name">David Park</div><div class="sess-detail">Finance Career Path · 45 min</div></div><span class="sess-status done">Completed</span></div>
+          <div class="session-row"><div class="sess-avatar" style="background:var(--blush-gray);color:var(--charcoal);">LT</div><div><div class="sess-name">Linh Tran</div><div class="sess-detail">Marketing Strategy · 30 min</div></div><span class="sess-status done">Completed</span></div>
+          <div class="session-row"><div class="sess-avatar" style="background:#b0c9b5;color:var(--charcoal);">AN</div><div><div class="sess-name">Alex Nguyen</div><div class="sess-detail">Intro Session · 30 min</div></div><span class="sess-status cancelled">Cancelled</span></div>
+        </div>
+      </div>
+
+      <!-- Saved Mentors -->
+      <div class="sub-panel" id="mentor-2">
+        <div class="panel-header"><div><div class="panel-title">Saved Mentors</div><div class="panel-sub">Mentors you've bookmarked to connect with later.</div></div></div>
+        <div class="saved-row"><span class="saved-icon">👤</span><div><div class="saved-title">Minh Hoang — Data Scientist · Grab</div><div class="saved-meta">Specialties: Data Science, ML, Analytics · Next available: Jun 3</div></div><button class="book-btn" style="margin-left:auto;" onclick="handleBook(this,'Minh Hoang')">Book</button><button class="saved-remove" onclick="handleRemove(this)">✕</button></div>
+        <div class="saved-row"><span class="saved-icon">👤</span><div><div class="saved-title">Kim Phuong — HR Director · VinGroup</div><div class="saved-meta">Specialties: HR, Talent Acquisition, People Strategy · Next available: Jun 5</div></div><button class="book-btn" style="margin-left:auto;" onclick="handleBook(this,'Kim Phuong')">Book</button><button class="saved-remove" onclick="handleRemove(this)">✕</button></div>
+        <div class="saved-row"><span class="saved-icon">👤</span><div><div class="saved-title">James Wu — Startup Founder · Y-Combinator</div><div class="saved-meta">Specialties: Entrepreneurship, Fundraising, Product · Next available: Jun 8</div></div><button class="book-btn" style="margin-left:auto;" onclick="handleBook(this,'James Wu')">Book</button><button class="saved-remove" onclick="handleRemove(this)">✕</button></div>
+      </div>
+
+      <!-- Reviews -->
+      <div class="sub-panel" id="mentor-3">
+        <div class="panel-header"><div><div class="panel-title">Mentor Reviews</div><div class="panel-sub">Feedback from students who've had sessions.</div></div></div>
+        <div class="review-card"><div class="review-header"><div class="sess-avatar" style="background:var(--rose);width:38px;height:38px;font-size:13px;">YN</div><div><div class="review-name">You → Alex Nguyen</div><div class="review-role">Session on May 8</div></div><div class="review-stars" style="margin-left:auto;">★★★★★</div></div><p class="review-body">Alex gave incredibly practical advice on how to break into product management. He walked me through how to structure my resume, what to focus on in PM interviews, and shared resources I hadn't found myself.</p><div class="review-date">Posted May 9, 2025</div></div>
+        <div class="review-card"><div class="review-header"><div class="sess-avatar" style="background:var(--sky);color:var(--charcoal);width:38px;height:38px;font-size:13px;">NT</div><div><div class="review-name">Nguyen Thu → Sara Lim</div><div class="review-role">Session on May 12</div></div><div class="review-stars" style="margin-left:auto;">★★★★★</div></div><p class="review-body">Sara reviewed my entire portfolio and gave honest, actionable feedback. I redesigned 3 case studies based on her suggestions and already got more interview callbacks.</p><div class="review-date">Posted May 13, 2025</div></div>
+        <div class="review-card"><div class="review-header"><div class="sess-avatar" style="background:var(--mist);color:var(--charcoal);width:38px;height:38px;font-size:13px;">HM</div><div><div class="review-name">Hoang Minh → David Park</div><div class="review-role">Session on May 5</div></div><div class="review-stars" style="margin-left:auto;">★★★★☆</div></div><p class="review-body">David was very knowledgeable about Southeast Asian finance careers. The session was a bit short but he shared a reading list and offered a follow-up session for free.</p><div class="review-date">Posted May 6, 2025</div></div>
+      </div>
+    </div>
+
+    <!-- ═══════════ CAREER WORLD ═══════════ -->
+    <div class="tab-panel" id="sec-career">
+      <iframe id="game-frame" src="index.html" title="Replay Career Game" allowfullscreen></iframe>
+    </div>
+
+    <!-- ═══════════ INTERNSHIP ═══════════ -->
+    <div class="tab-panel" id="sec-internship">
+
+      <!-- Open Listings -->
+      <div class="sub-panel active" id="internship-0">
+        <div class="panel-header"><div><div class="panel-title">Internship Board</div><div class="panel-sub">Curated opportunities matched to your profile.</div></div><button class="btn-sm" onclick="showToast('Resume upload — coming soon!','info')">Upload Resume</button></div>
+        <div class="filter-row">
+          <div class="filter-chip on" data-filter="all" onclick="toggleChip(this)">All</div>
+          <div class="filter-chip" data-filter="paid" onclick="toggleChip(this)">Paid</div>
+          <div class="filter-chip" data-filter="remote" onclick="toggleChip(this)">Remote</div>
+          <div class="filter-chip" data-filter="hybrid" onclick="toggleChip(this)">Hybrid</div>
+          <div class="filter-chip" data-filter="tech" onclick="toggleChip(this)">Tech</div>
+          <div class="filter-chip" data-filter="finance" onclick="toggleChip(this)">Finance</div>
+        </div>
+        <div class="intern-table">
+          <div class="intern-row" data-tags="paid,design"><div class="co-logo">🏢</div><div><div class="intern-title-text">Product Design Intern</div><div class="intern-company-text">Shopee · Ho Chi Minh City</div></div><span class="badge-pill paid">Paid</span><button class="apply-btn" onclick="handleApply(this,'Product Design Intern at Shopee')">Apply Now</button></div>
+          <div class="intern-row" data-tags="remote,tech"><div class="co-logo">🌐</div><div><div class="intern-title-text">Data Analytics Intern</div><div class="intern-company-text">VNG Corporation · Hanoi</div></div><span class="badge-pill remote">Remote</span><button class="apply-btn" onclick="handleApply(this,'Data Analytics Intern at VNG')">Apply Now</button></div>
+          <div class="intern-row" data-tags="hybrid,finance"><div class="co-logo">💰</div><div><div class="intern-title-text">Finance & Strategy Intern</div><div class="intern-company-text">MoMo · Hanoi</div></div><span class="badge-pill hybrid">Hybrid</span><button class="apply-btn" onclick="handleApply(this,'Finance & Strategy Intern at MoMo')">Apply Now</button></div>
+          <div class="intern-row" data-tags="paid,tech"><div class="co-logo">🚀</div><div><div class="intern-title-text">Software Engineering Intern</div><div class="intern-company-text">FPT Software · Hanoi</div></div><span class="badge-pill paid">Paid</span><button class="apply-btn" onclick="handleApply(this,'Software Engineering Intern at FPT')">Apply Now</button></div>
+          <div class="intern-row" data-tags="remote,marketing"><div class="co-logo">📣</div><div><div class="intern-title-text">Marketing & Content Intern</div><div class="intern-company-text">Grab · Hanoi</div></div><span class="badge-pill remote">Remote</span><button class="apply-btn" onclick="handleApply(this,'Marketing & Content Intern at Grab')">Apply Now</button></div>
+        </div>
+      </div>
+
+      <!-- My Applications -->
+      <div class="sub-panel" id="internship-1">
+        <div class="panel-header"><div><div class="panel-title">My Applications</div><div class="panel-sub">Track every application and its current status.</div></div></div>
+        <div class="intern-table">
+          <div class="app-row"><div class="co-logo" style="width:40px;height:40px;font-size:18px;">🏢</div><div><div class="intern-title-text">Product Design Intern</div><div class="intern-company-text">Shopee · Applied May 24</div></div><span class="app-status applied">Applied</span><button class="app-withdraw" onclick="handleWithdraw(this,'Product Design Intern at Shopee')">Withdraw</button></div>
+          <div class="app-row"><div class="co-logo" style="width:40px;height:40px;font-size:18px;">📣</div><div><div class="intern-title-text">Marketing & Content Intern</div><div class="intern-company-text">Grab · Applied May 18 · Interview: May 30 3pm</div></div><span class="app-status interview">Interview</span><button class="app-withdraw" onclick="handleWithdraw(this,'Marketing & Content Intern at Grab')">Withdraw</button></div>
+          <div class="app-row"><div class="co-logo" style="width:40px;height:40px;font-size:18px;">🌐</div><div><div class="intern-title-text">Data Analytics Intern</div><div class="intern-company-text">VNG Corporation · Applied May 12</div></div><span class="app-status shortlisted">Shortlisted</span><button class="app-withdraw" onclick="handleWithdraw(this,'Data Analytics Intern at VNG')">Withdraw</button></div>
+        </div>
+      </div>
+
+      <!-- Saved Listings -->
+      <div class="sub-panel" id="internship-2">
+        <div class="panel-header"><div><div class="panel-title">Saved Listings</div><div class="panel-sub">Internships you've bookmarked to apply to later.</div></div></div>
+        <div class="intern-table">
+          <div class="intern-row" data-tags="hybrid,finance" style="grid-template-columns:52px 1fr auto;"><div class="co-logo">💰</div><div><div class="intern-title-text">Finance & Strategy Intern</div><div class="intern-company-text">MoMo · Deadline: Jun 5</div></div><button class="apply-btn" onclick="handleApply(this,'Finance & Strategy Intern at MoMo')">Apply Now</button></div>
+          <div class="intern-row" data-tags="paid,tech" style="grid-template-columns:52px 1fr auto;"><div class="co-logo">🚀</div><div><div class="intern-title-text">Software Engineering Intern</div><div class="intern-company-text">FPT Software · Deadline: Jun 15</div></div><button class="apply-btn" onclick="handleApply(this,'Software Engineering Intern at FPT')">Apply Now</button></div>
+        </div>
+      </div>
+
+      <!-- Deadlines -->
+      <div class="sub-panel" id="internship-3">
+        <div class="panel-header"><div><div class="panel-title">Upcoming Deadlines</div><div class="panel-sub">Don't miss these application close dates.</div></div></div>
+        <div class="deadline-row"><div class="deadline-date-box"><div class="deadline-month">Jun</div><div class="deadline-day">12</div></div><div><div class="intern-title-text">Product Design Intern — Shopee</div><div class="intern-company-text">Final day to submit portfolio</div></div><span class="deadline-urgency soon">2 days left</span></div>
+        <div class="deadline-row"><div class="deadline-date-box"><div class="deadline-month">Jun</div><div class="deadline-day">18</div></div><div><div class="intern-title-text">Finance Intern — MoMo</div><div class="intern-company-text">Application closes at midnight</div></div><span class="deadline-urgency soon">8 days left</span></div>
+        <div class="deadline-row"><div class="deadline-date-box"><div class="deadline-month">Jun</div><div class="deadline-day">28</div></div><div><div class="intern-title-text">Software Engineering — FPT Software</div><div class="intern-company-text">Online assessment + resume</div></div><span class="deadline-urgency ok">18 days left</span></div>
+        <div class="deadline-row"><div class="deadline-date-box"><div class="deadline-month">Jul</div><div class="deadline-day">3</div></div><div><div class="intern-title-text">Data Analytics — VNG Corporation</div><div class="intern-company-text">Rolling applications</div></div><span class="deadline-urgency ok">23 days left</span></div>
+      </div>
+    </div>
+
+    <!-- ═══════════ DASHBOARD ═══════════ -->
+    <div class="tab-panel" id="sec-dashboard">
+
+      <!-- Overview -->
+      <div class="sub-panel active" id="dashboard-0">
+        <div class="panel-header"><div><div class="panel-title">My Dashboard</div><div class="panel-sub">Your personal progress tracker and career readiness overview.</div></div><button class="btn-sm outline" onclick="showToast('Report download — coming soon!','info')">Download Report</button></div>
+        <div class="dash-top">
+          <div class="dash-main"><div class="dash-num-label">Career Readiness Score</div><div class="dash-num">72%</div><div class="dash-num-sub">8 more steps to reach Expert level</div><div class="progress-track"><div class="progress-run" style="width:72%"></div></div><div class="skills-list"><div class="skill-row-item"><div class="skill-meta-row"><span>Communication</span><span>85%</span></div><div class="skill-track"><div class="skill-run" style="width:85%;background:var(--sky)"></div></div></div><div class="skill-row-item"><div class="skill-meta-row"><span>Technical Skills</span><span>60%</span></div><div class="skill-track"><div class="skill-run" style="width:60%;background:var(--mist)"></div></div></div><div class="skill-row-item"><div class="skill-meta-row"><span>Leadership</span><span>45%</span></div><div class="skill-track"><div class="skill-run" style="width:45%;background:var(--blush-gray)"></div></div></div><div class="skill-row-item"><div class="skill-meta-row"><span>Industry Knowledge</span><span>70%</span></div><div class="skill-track"><div class="skill-run" style="width:70%;background:var(--rose)"></div></div></div></div></div>
+          <div class="dash-mini"><div class="mini-label">Mentor Sessions</div><div class="mini-val">5</div><div class="mini-sub">This semester</div></div>
+          <div class="dash-mini"><div class="mini-label">Applications</div><div class="mini-val">3</div><div class="mini-sub">1 interview set</div></div>
+          <div class="dash-mini"><div class="mini-label">Learning Hours</div><div class="mini-val">34h</div><div class="mini-sub">+6h this week</div></div>
+        </div>
+        <div class="dash-bot">
+          <div class="section-box"><div class="section-box-title">Paths Explored</div><div class="activity-row"><div class="activity-dot" style="background:var(--sky)"></div><div class="activity-text">UX Design</div><span class="badge-pill paid" style="font-size:10px;padding:3px 9px;">Completed</span></div><div class="activity-row"><div class="activity-dot" style="background:var(--mist)"></div><div class="activity-text">Product Management</div><span class="badge-pill hybrid" style="font-size:10px;padding:3px 9px;">In Progress</span></div><div class="activity-row"><div class="activity-dot" style="background:var(--rose)"></div><div class="activity-text">Data Analytics</div><span class="badge-pill hybrid" style="font-size:10px;padding:3px 9px;">In Progress</span></div><div class="activity-row" style="border:none;padding-bottom:0;"><div class="activity-dot" style="background:var(--blush-gray)"></div><div class="activity-text">Marketing Strategy</div><span class="badge-pill remote" style="font-size:10px;padding:3px 9px;">Saved</span></div></div>
+          <div class="section-box"><div class="section-box-title">Internship Tracker</div><div class="activity-row"><div class="activity-dot" style="background:var(--sky)"></div><div class="activity-text">Shopee — Design Intern</div><span class="app-status applied" style="font-size:10px;padding:3px 9px;">Applied</span></div><div class="activity-row"><div class="activity-dot" style="background:var(--rose)"></div><div class="activity-text">Grab — Marketing Intern</div><span class="app-status interview" style="font-size:10px;padding:3px 9px;">Interview</span></div><div class="activity-row"><div class="activity-dot" style="background:var(--mist)"></div><div class="activity-text">VNG — Data Intern</div><span class="app-status shortlisted" style="font-size:10px;padding:3px 9px;">Shortlisted</span></div><div class="activity-row" style="border:none;padding-bottom:0;"><div class="activity-dot" style="background:var(--blush-gray)"></div><div class="activity-text">MoMo — Finance Intern</div><span class="app-status saved" style="font-size:10px;padding:3px 9px;">Saved</span></div></div>
+        </div>
+      </div>
+
+      <!-- Skills -->
+      <div class="sub-panel" id="dashboard-1">
+        <div class="panel-header"><div><div class="panel-title">Skills Breakdown</div><div class="panel-sub">Detailed view of your competency levels across key areas.</div></div></div>
+        <div class="skill-deep-card"><div class="skill-deep-header"><div><div class="skill-deep-name">Communication</div><div style="font-size:12px;color:var(--text-mid);">Strong — keep practicing public speaking</div></div><div class="skill-deep-score">85%</div></div><div class="skill-sub-items"><div class="skill-sub-row"><span class="skill-sub-label">Written Communication</span><div class="skill-sub-track"><div class="skill-sub-fill" style="width:90%;background:var(--sky)"></div></div><span class="skill-sub-pct">90%</span></div><div class="skill-sub-row"><span class="skill-sub-label">Public Speaking</span><div class="skill-sub-track"><div class="skill-sub-fill" style="width:72%;background:var(--sky)"></div></div><span class="skill-sub-pct">72%</span></div><div class="skill-sub-row"><span class="skill-sub-label">Active Listening</span><div class="skill-sub-track"><div class="skill-sub-fill" style="width:88%;background:var(--sky)"></div></div><span class="skill-sub-pct">88%</span></div></div></div>
+        <div class="skill-deep-card"><div class="skill-deep-header"><div><div class="skill-deep-name">Technical Skills</div><div style="font-size:12px;color:var(--text-mid);">Developing — focus on coding fundamentals</div></div><div class="skill-deep-score">60%</div></div><div class="skill-sub-items"><div class="skill-sub-row"><span class="skill-sub-label">Data Analysis</span><div class="skill-sub-track"><div class="skill-sub-fill" style="width:75%;background:var(--mist)"></div></div><span class="skill-sub-pct">75%</span></div><div class="skill-sub-row"><span class="skill-sub-label">Programming</span><div class="skill-sub-track"><div class="skill-sub-fill" style="width:45%;background:var(--mist)"></div></div><span class="skill-sub-pct">45%</span></div><div class="skill-sub-row"><span class="skill-sub-label">Digital Tools</span><div class="skill-sub-track"><div class="skill-sub-fill" style="width:68%;background:var(--mist)"></div></div><span class="skill-sub-pct">68%</span></div></div></div>
+        <div class="skill-deep-card"><div class="skill-deep-header"><div><div class="skill-deep-name">Leadership</div><div style="font-size:12px;color:var(--text-mid);">Growing — look for team lead opportunities</div></div><div class="skill-deep-score">45%</div></div><div class="skill-sub-items"><div class="skill-sub-row"><span class="skill-sub-label">Team Management</span><div class="skill-sub-track"><div class="skill-sub-fill" style="width:40%;background:var(--blush-gray)"></div></div><span class="skill-sub-pct">40%</span></div><div class="skill-sub-row"><span class="skill-sub-label">Decision Making</span><div class="skill-sub-track"><div class="skill-sub-fill" style="width:55%;background:var(--blush-gray)"></div></div><span class="skill-sub-pct">55%</span></div><div class="skill-sub-row"><span class="skill-sub-label">Conflict Resolution</span><div class="skill-sub-track"><div class="skill-sub-fill" style="width:38%;background:var(--blush-gray)"></div></div><span class="skill-sub-pct">38%</span></div></div></div>
+      </div>
+
+      <!-- Activity Log -->
+      <div class="sub-panel" id="dashboard-2">
+        <div class="panel-header"><div><div class="panel-title">Activity Log</div><div class="panel-sub">A full record of your platform activity.</div></div></div>
+        <div class="section-box">
+          <div class="log-row"><div class="log-icon">🎓</div><div><div class="log-title">Completed UX Design Simulation</div><div class="log-desc">Career World · Scored 88/100 · Earned 50 XP</div></div><div class="log-time">Today 2:10pm</div></div>
+          <div class="log-row"><div class="log-icon">📝</div><div><div class="log-title">Applied to Product Design Intern</div><div class="log-desc">Shopee · Application #3</div></div><div class="log-time">Yesterday 4:30pm</div></div>
+          <div class="log-row"><div class="log-icon">🤝</div><div><div class="log-title">Session Booked with Sara Lim</div><div class="log-desc">UX Portfolio Review · +1 day 2pm</div></div><div class="log-time">2 days ago 11am</div></div>
+          <div class="log-row"><div class="log-icon">🏆</div><div><div class="log-title">Earned Badge: Resume Ready</div><div class="log-desc">Achievement unlocked · +100 XP</div></div><div class="log-time">3 days ago 3pm</div></div>
+          <div class="log-row"><div class="log-icon">🌍</div><div><div class="log-title">Explored Business & Finance</div><div class="log-desc">Career World · 3 paths browsed</div></div><div class="log-time">4 days ago 6pm</div></div>
+          <div class="log-row"><div class="log-icon">💬</div><div><div class="log-title">Session Completed with David Park</div><div class="log-desc">Finance Career Path · 45 min · Left a review</div></div><div class="log-time">10 days ago 4pm</div></div>
+        </div>
+      </div>
+
+      <!-- Reports -->
+      <div class="sub-panel" id="dashboard-3">
+        <div class="panel-header"><div><div class="panel-title">Reports</div><div class="panel-sub">Download summaries of your career progress.</div></div></div>
+        <div class="report-card"><div><div class="report-title">Career Readiness Report — Jun 2025</div><div class="report-meta">PDF · Generated today · Covers skills, activity, and mentor feedback</div></div><button class="report-dl" onclick="showToast('Downloading report…','info')">⬇ Download</button></div>
+        <div class="report-card"><div><div class="report-title">Internship Application Summary</div><div class="report-meta">PDF · 3 applications tracked with status and timelines</div></div><button class="report-dl" onclick="showToast('Downloading report…','info')">⬇ Download</button></div>
+        <div class="report-card"><div><div class="report-title">Skill Development Log — Q2 2025</div><div class="report-meta">PDF · Detailed skill progress across 4 competency areas</div></div><button class="report-dl" onclick="showToast('Downloading report…','info')">⬇ Download</button></div>
+        <div class="report-card"><div><div class="report-title">Mentor Session Notes</div><div class="report-meta">PDF · 5 sessions · Includes action items and next steps</div></div><button class="report-dl" onclick="showToast('Downloading report…','info')">⬇ Download</button></div>
+      </div>
+    </div>
+
+    <!-- ═══════════ ACHIEVEMENT ═══════════ -->
+    <div class="tab-panel" id="sec-achievement">
+
+      <!-- All Badges -->
+      <div class="sub-panel active" id="achievement-0">
+        <div class="panel-header"><div><div class="panel-title">Achievements</div><div class="panel-sub">Milestones you've earned and badges still to unlock.</div></div><div style="display:flex;gap:8px;align-items:center;"><span style="font-size:13px;color:var(--text-mid)">3 of 6 earned</span><button class="btn-sm" onclick="showToast('Profile share link copied!','success')">Share Profile</button></div></div>
+        <div class="badge-grid">
+          <div class="badge-dir-card earned"><span class="badge-stamp">Earned ✓</span><span class="badge-em">🌟</span><div class="badge-dir-name">First Step</div><p class="badge-dir-desc">Completed your first career exploration session.</p></div>
+          <div class="badge-dir-card earned"><span class="badge-stamp">Earned ✓</span><span class="badge-em">🤝</span><div class="badge-dir-name">Mentor Connect</div><p class="badge-dir-desc">Had your first 1-on-1 session with a mentor.</p></div>
+          <div class="badge-dir-card earned"><span class="badge-stamp">Earned ✓</span><span class="badge-em">📝</span><div class="badge-dir-name">Resume Ready</div><p class="badge-dir-desc">Built and submitted your first resume for review.</p></div>
+          <div class="badge-dir-card locked"><span class="badge-em">🏆</span><div class="badge-dir-name">Internship Hunter</div><p class="badge-dir-desc">Apply to 5 internships through the platform.</p><div class="badge-progress"><div class="badge-prog-row"><span>Progress</span><span>3/5</span></div><div class="badge-prog-track"><div class="badge-prog-fill" style="width:60%;background:var(--sky)"></div></div></div></div>
+          <div class="badge-dir-card locked"><span class="badge-em">🔥</span><div class="badge-dir-name">30-Day Streak</div><p class="badge-dir-desc">Log in and explore content 30 days in a row.</p><div class="badge-progress"><div class="badge-prog-row"><span>Progress</span><span>12/30</span></div><div class="badge-prog-track"><div class="badge-prog-fill" style="width:40%;background:var(--rose)"></div></div></div></div>
+          <div class="badge-dir-card locked"><span class="badge-em">🎓</span><div class="badge-dir-name">Career Graduate</div><p class="badge-dir-desc">Complete all career tracks in one industry.</p><div class="badge-progress"><div class="badge-prog-row"><span>Progress</span><span>2/8</span></div><div class="badge-prog-track"><div class="badge-prog-fill" style="width:25%;background:var(--mist)"></div></div></div></div>
+        </div>
+      </div>
+
+      <!-- Earned -->
+      <div class="sub-panel" id="achievement-1">
+        <div class="panel-header"><div><div class="panel-title">Earned Badges</div><div class="panel-sub">All the milestones you've unlocked so far.</div></div></div>
+        <div class="badge-grid">
+          <div class="badge-dir-card earned"><span class="badge-stamp">Earned ✓</span><span class="badge-em">🌟</span><div class="badge-dir-name">First Step</div><p class="badge-dir-desc">Completed your first career exploration session.</p></div>
+          <div class="badge-dir-card earned"><span class="badge-stamp">Earned ✓</span><span class="badge-em">🤝</span><div class="badge-dir-name">Mentor Connect</div><p class="badge-dir-desc">Had your first 1-on-1 session with a mentor.</p></div>
+          <div class="badge-dir-card earned"><span class="badge-stamp">Earned ✓</span><span class="badge-em">📝</span><div class="badge-dir-name">Resume Ready</div><p class="badge-dir-desc">Built and submitted your first resume for review.</p></div>
+        </div>
+      </div>
+
+      <!-- In Progress -->
+      <div class="sub-panel" id="achievement-2">
+        <div class="panel-header"><div><div class="panel-title">In Progress</div><div class="panel-sub">Badges you're working towards — keep going!</div></div></div>
+        <div class="badge-grid">
+          <div class="badge-dir-card" style="border-color:rgba(165,216,255,0.4);"><span class="badge-em">🏆</span><div class="badge-dir-name">Internship Hunter</div><p class="badge-dir-desc">Apply to 5 internships through the platform.</p><div class="badge-progress"><div class="badge-prog-row"><span>Progress</span><span>3/5</span></div><div class="badge-prog-track"><div class="badge-prog-fill" style="width:60%;background:var(--sky)"></div></div></div></div>
+          <div class="badge-dir-card" style="border-color:rgba(196,151,153,0.4);"><span class="badge-em">🔥</span><div class="badge-dir-name">30-Day Streak</div><p class="badge-dir-desc">Log in and explore content 30 days in a row.</p><div class="badge-progress"><div class="badge-prog-row"><span>Progress</span><span>12/30</span></div><div class="badge-prog-track"><div class="badge-prog-fill" style="width:40%;background:var(--rose)"></div></div></div></div>
+          <div class="badge-dir-card" style="border-color:rgba(175,208,214,0.4);"><span class="badge-em">🎓</span><div class="badge-dir-name">Career Graduate</div><p class="badge-dir-desc">Complete all career tracks in one industry.</p><div class="badge-progress"><div class="badge-prog-row"><span>Progress</span><span>2/8</span></div><div class="badge-prog-track"><div class="badge-prog-fill" style="width:25%;background:var(--mist)"></div></div></div></div>
+        </div>
+      </div>
+
+      <!-- Leaderboard -->
+      <div class="sub-panel" id="achievement-3">
+        <div class="panel-header"><div><div class="panel-title">Leaderboard</div><div class="panel-sub">Top students by career readiness score this semester.</div></div></div>
+        <div class="lb-row"><div class="lb-rank top">🥇</div><div class="lb-avatar" style="background:var(--rose);">NT</div><div><div class="lb-name">Nguyen Thu</div><div class="lb-badges">8 badges · Business</div></div><div class="lb-score">940 pts</div></div>
+        <div class="lb-row"><div class="lb-rank top">🥈</div><div class="lb-avatar" style="background:var(--mist);color:var(--charcoal);">HM</div><div><div class="lb-name">Hoang Minh</div><div class="lb-badges">7 badges · Technology</div></div><div class="lb-score">880 pts</div></div>
+        <div class="lb-row"><div class="lb-rank top">🥉</div><div class="lb-avatar" style="background:var(--sky);color:var(--charcoal);">LA</div><div><div class="lb-name">Le An</div><div class="lb-badges">6 badges · Design</div></div><div class="lb-score">820 pts</div></div>
+        <div class="lb-row"><div class="lb-rank">4</div><div class="lb-avatar" style="background:var(--blush-gray);color:var(--charcoal);">PT</div><div><div class="lb-name">Pham Tung</div><div class="lb-badges">6 badges · Finance</div></div><div class="lb-score">790 pts</div></div>
+        <div class="lb-row lb-you"><div class="lb-rank">5</div><div class="lb-avatar" style="background:var(--charcoal);">YN</div><div><div class="lb-name">You</div><div class="lb-badges">3 badges · Business</div></div><div class="lb-score">620 pts</div></div>
+        <div class="lb-row"><div class="lb-rank">6</div><div class="lb-avatar" style="background:#b0c9b5;color:var(--charcoal);">BK</div><div><div class="lb-name">Bui Khanh</div><div class="lb-badges">3 badges · Marketing</div></div><div class="lb-score">580 pts</div></div>
+        <div class="lb-row"><div class="lb-rank">7</div><div class="lb-avatar" style="background:#c8bdd0;color:var(--charcoal);">VL</div><div><div class="lb-name">Vu Linh</div><div class="lb-badges">2 badges · Healthcare</div></div><div class="lb-score">510 pts</div></div>
+      </div>
+    </div>
+
+  </div><!-- /content -->
+</div><!-- /main-wrap -->
+
+<script src="js/desktop.js"></script>
+</body>
+</html>
